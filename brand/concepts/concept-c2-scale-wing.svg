@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo C2 — Scale-Wing Fulcrum">
+  <!-- Left chamfered balance-yoke wing -->
+  <path d="M8 54V16L13 11H18L29.2 25V38L16 21.5V54H8Z" fill="currentColor"/>
+  <!-- Right mirrored chamfered balance-yoke wing -->
+  <path d="M56 54V16L51 11H46L34.8 25V38L48 21.5V54H56Z" fill="currentColor"/>
+  <!-- Central equilibrium fulcrum wedge (neraca pivot) -->
+  <path d="M32 42.5L39.5 54H24.5L32 42.5Z" fill="currentColor"/>
+</svg>

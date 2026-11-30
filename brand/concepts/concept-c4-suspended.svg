@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo C4 — Nested Plumb-Diamond">
+  <!-- Left open-chamber architectural wing -->
+  <path d="M8 53V11H16.8L25.6 22V35L16 23V53H8Z" fill="currentColor"/>
+  <!-- Right mirrored open-chamber architectural wing -->
+  <path d="M56 53V11H47.2L38.4 22V35L48 23V53H56Z" fill="currentColor"/>
+  <!-- Elongated equilibrium plumb-diamond nested in center axis -->
+  <path d="M32 31L37.5 42L32 53L26.5 42L32 31Z" fill="currentColor"/>
+</svg>

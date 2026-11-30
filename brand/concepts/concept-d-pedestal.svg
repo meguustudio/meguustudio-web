@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo Concept D — Horizon Equilibrium">
+  <!-- Dual balanced geometric arches forming M -->
+  <path d="M11 38V21A10.5 10.5 0 0 1 32 21V34" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 21A10.5 10.5 0 0 1 53 21V38" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Minimalist equilibrium horizon beam -->
+  <path d="M10 47.5H54" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
+  <!-- Central balance fulcrum pedestal -->
+  <path d="M32 49L38.5 56.5H25.5L32 49Z" fill="currentColor"/>
+</svg>

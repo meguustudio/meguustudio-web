@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo C6 — Horizon Astraea (Flat Top + Centered Star)">
+  <!-- Left wing: 0-deg horizontal top beam, angled M underside, C5 micro-radius -->
+  <path d="M8 51.5V12.5Q8 10 10.5 10H23.5Q26 10 26 12.5V22.1Q26 24.5 23.7 23.4L18.2 20.6Q16 19.5 16 22V51.5Q16 54 13.5 54H10.5Q8 54 8 51.5Z" fill="currentColor"/>
+  <!-- Right mirrored wing -->
+  <path d="M56 51.5V12.5Q56 10 53.5 10H40.5Q38 10 38 12.5V22.1Q38 24.5 40.3 23.4L45.8 20.6Q48 19.5 48 22V51.5Q48 54 50.5 54H53.5Q56 54 56 51.5Z" fill="currentColor"/>
+  <!-- Astraea 4-point star dead-center at (32, 32) -->
+  <path d="M32 23.5Q33.87 30.13 40.5 32Q33.87 33.87 32 40.5Q30.13 33.87 23.5 32Q30.13 30.13 32 23.5Z" fill="currentColor"/>
+</svg>
