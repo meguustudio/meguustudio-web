@@ -1,0 +1,26 @@
+---
+import PolicyView from "../../components/PolicyView.astro";
+import { id } from "../../i18n/id.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  copy={id}
+  title={id.meta.securityTitle}
+  description={id.meta.securityDescription}
+  currentPath="/id/security"
+  activeRoute="security"
+  showNavLinks={true}
+>
+  <PolicyView
+    copy={id}
+    title={id.security.title}
+    updatedLabel={id.security.updatedLabel}
+    updatedDate={id.security.updatedDate}
+    updatedIso={id.security.updatedIso}
+    canonicalDisplay={id.security.canonicalDisplay}
+    sections={id.security.sections}
+    referencesHeading={id.security.referencesHeading}
+    references={id.security.references}
+  />
+</BaseLayout>

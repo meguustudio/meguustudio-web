@@ -1,0 +1,115 @@
+---
+import type { SiteCopy } from "../i18n/en.ts";
+import { getAlternatePath, getLocalizedPath, type RouteKey } from "../i18n/locales.ts";
+import LogoMark from "./LogoMark.astro";
+
+interface Props {
+  copy: SiteCopy;
+  currentPath: string;
+  activeRoute?: RouteKey;
+  showNavLinks?: boolean;
+}
+
+const { copy, currentPath, activeRoute, showNavLinks = false } = Astro.props;
+const homeHref = getLocalizedPath("home", copy.locale);
+const privacyHref = getLocalizedPath("privacy", copy.locale);
+const securityHref = getLocalizedPath("security", copy.locale);
+const enHref = getAlternatePath(currentPath, "en");
+const idHref = getAlternatePath(currentPath, "id");
+---
+
+<header class="w-full py-6 sm:py-9">
+  <div class="mx-auto flex w-full max-w-[1120px] items-center justify-between gap-4 px-6 sm:px-10 lg:px-12">
+    <a
+      href={homeHref}
+      aria-label={copy.nav.homeAriaLabel}
+      class="inline-flex items-center gap-3 text-[var(--brand-primary)] no-underline transition-opacity duration-150 hover:opacity-80"
+    >
+      <LogoMark class="h-[22px] w-[22px]" decorative={true} />
+      {showNavLinks && (
+        <span class="font-display text-[15px] font-medium tracking-[-0.015em] text-[var(--brand-primary)]">
+          Meguustudio
+        </span>
+      )}
+    </a>
+
+    <nav aria-label="Primary" class="flex items-center gap-5 sm:gap-7">
+      {showNavLinks && (
+        <div class="flex items-center gap-5 sm:gap-7 text-[14px]">
+          <a
+            href={privacyHref}
+            class="nav-link"
+            aria-current={activeRoute === "privacy" ? "page" : undefined}
+          >
+            {copy.nav.privacy}
+          </a>
+          <a
+            href={securityHref}
+            class="nav-link"
+            aria-current={activeRoute === "security" ? "page" : undefined}
+          >
+            {copy.nav.security}
+          </a>
+        </div>
+      )}
+
+      <div class="flex items-center gap-1.5 text-[14px]" aria-label={copy.nav.switchLocaleLabel}>
+        <a
+          href={enHref}
+          hreflang="en"
+          class="nav-link px-0.5"
+          aria-current={copy.locale === "en" ? "true" : undefined}
+        >
+          EN
+        </a>
+        <span class="text-[var(--text-muted)] select-none" aria-hidden="true">/</span>
+        <a
+          href={idHref}
+          hreflang="id"
+          class="nav-link px-0.5"
+          aria-current={copy.locale === "id" ? "true" : undefined}
+        >
+          ID
+        </a>
+      </div>
+
+      <button
+        type="button"
+        data-theme-toggle
+        data-label-light={copy.nav.themeToLight}
+        data-label-dark={copy.nav.themeToDark}
+        aria-label={copy.nav.themeToggleLabel}
+        class="theme-btn"
+      >
+        <svg
+          class="icon-sun h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75" />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+          />
+        </svg>
+        <svg
+          class="icon-moon h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
+            stroke="currentColor"
+            stroke-width="1.75"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>

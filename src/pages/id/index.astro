@@ -1,0 +1,16 @@
+---
+import HomeView from "../../components/HomeView.astro";
+import { id } from "../../i18n/id.ts";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  copy={id}
+  title={id.meta.homeTitle}
+  description={id.meta.defaultDescription}
+  currentPath="/id"
+  activeRoute="home"
+  showNavLinks={false}
+>
+  <HomeView copy={id} />
+</BaseLayout>

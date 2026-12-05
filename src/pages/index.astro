@@ -1,0 +1,16 @@
+---
+import HomeView from "../components/HomeView.astro";
+import { en } from "../i18n/en.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  copy={en}
+  title={en.meta.homeTitle}
+  description={en.meta.defaultDescription}
+  currentPath="/"
+  activeRoute="home"
+  showNavLinks={false}
+>
+  <HomeView copy={en} />
+</BaseLayout>

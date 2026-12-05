@@ -1,0 +1,82 @@
+---
+import "../styles/global.css";
+import type { SiteCopy } from "../i18n/en.ts";
+import { getAlternatePath, getCanonicalUrl, type RouteKey } from "../i18n/locales.ts";
+import SiteHeader from "../components/SiteHeader.astro";
+
+interface Props {
+  copy: SiteCopy;
+  title: string;
+  description: string;
+  currentPath: string;
+  activeRoute?: RouteKey;
+  showNavLinks?: boolean;
+  noindex?: boolean;
+}
+
+const {
+  copy,
+  title,
+  description,
+  currentPath,
+  activeRoute,
+  showNavLinks = false,
+  noindex = false,
+} = Astro.props;
+
+const canonicalUrl = getCanonicalUrl(currentPath);
+const enUrl = getCanonicalUrl(getAlternatePath(currentPath, "en"));
+const idUrl = getCanonicalUrl(getAlternatePath(currentPath, "id"));
+const ogImageUrl = "https://meguustudio.tech/og-card.png";
+---
+
+<!doctype html>
+<html lang={copy.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && (
+      <>
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="id" href={idUrl} />
+        <link rel="alternate" hreflang="x-default" href={enUrl} />
+      </>
+    )}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#090C10" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={copy.meta.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:locale" content={copy.locale === "id" ? "id_ID" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <script is:inline src="/theme-init.js"></script>
+  </head>
+  <body class="flex min-h-[100svh] flex-col">
+    <a href="#main-content" class="skip-link">{copy.skipToContent}</a>
+    <SiteHeader
+      copy={copy}
+      currentPath={currentPath}
+      activeRoute={activeRoute}
+      showNavLinks={showNavLinks}
+    />
+    <main id="main-content" class="mx-auto w-full max-w-[1120px] flex-1 px-6 pb-16 sm:px-10 sm:pb-24 lg:px-12">
+      <slot />
+    </main>
+    <script is:inline defer src="/theme-toggle.js"></script>
+  </body>
+</html>

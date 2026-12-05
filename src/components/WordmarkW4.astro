@@ -1,0 +1,15 @@
+---
+import wordmarkSvg from "../../brand/assets/logo-wordmark.svg?raw";
+
+interface Props {
+  class?: string;
+  decorative?: boolean;
+}
+
+const { class: className = "w-full max-w-[420px]", decorative = false } = Astro.props;
+const cleanedSvg = decorative
+  ? wordmarkSvg.replace(/\srole="img"\s+aria-label="[^"]*"/, ' aria-hidden="true"')
+  : wordmarkSvg;
+---
+
+<span class:list={["brand-wordmark block", className]} set:html={cleanedSvg} />

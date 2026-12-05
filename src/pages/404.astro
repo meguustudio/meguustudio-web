@@ -1,0 +1,33 @@
+---
+import SwissBand from "../components/SwissBand.astro";
+import { en } from "../i18n/en.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  copy={en}
+  title="404 · Meguustudio"
+  description="The requested page could not be found."
+  currentPath="/404"
+  showNavLinks={true}
+  noindex={true}
+>
+  <div class="hairline-rule anim-hairline" aria-hidden="true"></div>
+  <SwissBand class="pt-12 sm:pt-16">
+    <div slot="rail" class="anim-settle">
+      <h1 class="m-0 font-mono text-[2.25rem] font-medium tracking-[-0.02em]">404</h1>
+    </div>
+    <div slot="content" class="anim-settle anim-delay-1 max-w-[56ch] space-y-6">
+      <p class="m-0 text-[16px] leading-[1.7] text-[var(--text-secondary)]">
+        The page you requested does not exist on meguustudio.tech.
+      </p>
+      <p class="m-0 text-[15px] leading-[1.7] text-[var(--text-muted)]">
+        Halaman yang Anda cari tidak tersedia di meguustudio.tech.
+      </p>
+      <div class="flex flex-wrap gap-6 pt-2 text-[14px]">
+        <a href="/" class="prose-link">Return home (EN)</a>
+        <a href="/id" class="prose-link">Kembali ke beranda (ID)</a>
+      </div>
+    </div>
+  </SwissBand>
+</BaseLayout>

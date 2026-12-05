@@ -1,0 +1,66 @@
+---
+import type { DirectoryItem } from "../i18n/en.ts";
+
+interface Props {
+  items: DirectoryItem[];
+  ariaLabel: string;
+}
+
+const { items, ariaLabel } = Astro.props;
+const delayClasses = ["anim-delay-2", "anim-delay-3", "anim-delay-4", "anim-delay-5"];
+---
+
+<nav aria-label={ariaLabel}>
+  <ul class="m-0 list-none p-0">
+    {items.map((item, idx) => (
+      <li class:list={["anim-settle", delayClasses[idx] ?? "anim-delay-5"]}>
+        <a
+          href={item.href}
+          target={item.external && item.href.startsWith("http") ? "_blank" : undefined}
+          rel={item.external && item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+          class="dir-row"
+        >
+          <span class="text-[15px] font-medium text-[var(--text-primary)] sm:text-[16px]">
+            {item.label}
+          </span>
+          <span class="flex items-center gap-2.5">
+            <span class="dir-target font-mono text-[12px] sm:text-[13px]">
+              {item.target}
+            </span>
+            {item.external ? (
+              <svg
+                class="dir-arrow-ext h-3.5 w-3.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M7 17L17 7M17 7H8M17 7V16"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            ) : (
+              <svg
+                class="dir-arrow-int h-3.5 w-3.5"
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M5 12H19M19 12L13 6M19 12L13 18"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            )}
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

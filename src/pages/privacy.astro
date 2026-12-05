@@ -1,0 +1,24 @@
+---
+import PolicyView from "../components/PolicyView.astro";
+import { en } from "../i18n/en.ts";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  copy={en}
+  title={en.meta.privacyTitle}
+  description={en.meta.privacyDescription}
+  currentPath="/privacy"
+  activeRoute="privacy"
+  showNavLinks={true}
+>
+  <PolicyView
+    copy={en}
+    title={en.privacy.title}
+    updatedLabel={en.privacy.updatedLabel}
+    updatedDate={en.privacy.updatedDate}
+    updatedIso={en.privacy.updatedIso}
+    canonicalDisplay={en.privacy.canonicalDisplay}
+    sections={en.privacy.sections}
+  />
+</BaseLayout>

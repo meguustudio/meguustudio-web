@@ -1,0 +1,45 @@
+---
+interface Props {
+  text: string;
+}
+
+interface Token {
+  text: string;
+  href?: string;
+  external?: boolean;
+}
+
+const { text } = Astro.props;
+
+const LINK_MAP: Record<string, { href: string; external: boolean }> = {
+  "contact@meguustudio.tech": { href: "mailto:contact@meguustudio.tech", external: false },
+  "security@meguustudio.tech": { href: "mailto:security@meguustudio.tech", external: false },
+  "github.com/meguustudio": { href: "https://github.com/meguustudio", external: true },
+};
+
+const pattern = /(contact@meguustudio\.tech|security@meguustudio\.tech|github\.com\/meguustudio)/g;
+const parts = text.split(pattern);
+const tokens: Token[] = parts
+  .filter((p) => p.length > 0)
+  .map((part) => {
+    const match = LINK_MAP[part];
+    return match ? { text: part, href: match.href, external: match.external } : { text: part };
+  });
+---
+
+<p class="mt-3 text-[16px] leading-[1.7] text-[var(--text-secondary)]">
+  {tokens.map((tok) =>
+    tok.href ? (
+      <a
+        href={tok.href}
+        target={tok.external ? "_blank" : undefined}
+        rel={tok.external ? "noopener noreferrer" : undefined}
+        class="prose-link"
+      >
+        {tok.text}
+      </a>
+    ) : (
+      tok.text
+    ),
+  )}
+</p>

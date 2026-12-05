@@ -1,0 +1,15 @@
+---
+import markSvg from "../../brand/assets/logo-mark.svg?raw";
+
+interface Props {
+  class?: string;
+  decorative?: boolean;
+}
+
+const { class: className = "w-[22px] h-[22px]", decorative = false } = Astro.props;
+const cleanedSvg = decorative
+  ? markSvg.replace(/\srole="img"\s+aria-label="[^"]*"/, ' aria-hidden="true"')
+  : markSvg;
+---
+
+<span class:list={["brand-mark inline-block shrink-0", className]} set:html={cleanedSvg} />
