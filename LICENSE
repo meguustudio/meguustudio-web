@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Brand & Trademark Notice:
-This license applies only to the source code of this repository. It does not
-grant permission to use the "Meguustudio" name, the M-Astraea logomark, the
-W4 wordmark, the "by Meguustudio" endorsement badges, or official product
-names/icons in a way that implies endorsement or official affiliation.
-Design tokens in brand/tokens.json are separately dedicated under CC0-1.0.
-See https://github.com/meguustudio/.github/blob/main/TRADEMARKS.md.
