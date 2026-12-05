@@ -15,7 +15,6 @@
   --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* Canonical Brand Tokens (brand/tokens.json v1.0.0) */
 :root {
   --bg-canvas: #f8fafc;
   --bg-surface: #ffffff;
@@ -79,7 +78,7 @@
     margin: 0;
   }
 
-  /* Smooth theme transitions activate only after initial paint (zero FOUC) */
+  /* Defer theme transitions until after initial paint to avoid FOUC */
   .theme-ready body,
   .theme-ready .surface-well,
   .theme-ready .hairline-rule,
@@ -120,7 +119,6 @@
   }
 }
 
-/* Skip link for keyboard accessibility */
 .skip-link {
   position: fixed;
   top: -100%;
@@ -139,7 +137,6 @@
   top: 1rem;
 }
 
-/* Inline pure-path SVG sizing */
 .brand-mark svg,
 .brand-wordmark svg {
   display: block;
@@ -147,14 +144,12 @@
   height: auto;
 }
 
-/* Architectural hairline */
 .hairline-rule {
   height: 1px;
   width: 100%;
   background-color: var(--border-subtle);
 }
 
-/* Authored Swiss Entrance Motion (< 600ms total, compositor-only) */
 @keyframes swiss-settle {
   from {
     opacity: 0.001;
@@ -206,7 +201,6 @@
   animation: hairline-draw 500ms var(--ease-out-quart) 90ms both;
 }
 
-/* Tactile Swiss Directory Row */
 .dir-row {
   position: relative;
   display: flex;
@@ -260,7 +254,6 @@
   transform: translateX(4px);
 }
 
-/* Navigation & prose links */
 .nav-link {
   color: var(--text-secondary);
   text-decoration: none;
@@ -293,7 +286,6 @@
   text-decoration-color: var(--brand-primary);
 }
 
-/* Theme toggle button */
 .theme-btn {
   display: inline-flex;
   align-items: center;
@@ -336,7 +328,6 @@
   display: none;
 }
 
-/* Quiet surface well for optional terminal commands (no double border) */
 .surface-well {
   background-color: var(--bg-surface);
   border-radius: 8px;
@@ -344,7 +335,6 @@
   overflow-x: auto;
 }
 
-/* Touch targets on coarse pointers */
 @media (pointer: coarse) {
   .theme-btn {
     width: 2.75rem;
@@ -356,7 +346,6 @@
   }
 }
 
-/* Respect reduced motion preferences unconditionally */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),

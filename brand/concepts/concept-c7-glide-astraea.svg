@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo C7 — Glide Astraea (Shallow Slope + Centered Star)">
-  <!-- Left wing: shallow 18-deg top & inner slope, C5 micro-radius -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo C7 â€” Glide Astraea (Shallow Slope + Centered Star)">
   <path d="M8 51.5V12.5Q8 10 10.5 10H14.5Q16.2 10 17.8 10.55L23.8 12.55Q26 13.3 26 15.6V22.2Q26 24.5 23.8 23.75L18.2 21.85Q16 21.1 16 23.5V51.5Q16 54 13.5 54H10.5Q8 54 8 51.5Z" fill="currentColor"/>
-  <!-- Right mirrored wing -->
   <path d="M56 51.5V12.5Q56 10 53.5 10H49.5Q47.8 10 46.2 10.55L40.2 12.55Q38 13.3 38 15.6V22.2Q38 24.5 40.2 23.75L45.8 21.85Q48 21.1 48 23.5V51.5Q48 54 50.5 54H53.5Q56 54 56 51.5Z" fill="currentColor"/>
-  <!-- Astraea 4-point star dead-center at (32, 32) -->
   <path d="M32 23.5Q33.87 30.13 40.5 32Q33.87 33.87 32 40.5Q30.13 33.87 23.5 32Q30.13 30.13 32 23.5Z" fill="currentColor"/>
 </svg>

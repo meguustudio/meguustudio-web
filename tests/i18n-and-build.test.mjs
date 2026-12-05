@@ -37,7 +37,6 @@ test("locale routing translates EN and ID routes 1-to-1", () => {
   assert.equal(getAlternatePath("/security", "id"), "/id/security");
   assert.equal(getAlternatePath("/id/security", "en"), "/security");
 
-  // Unknown paths safely fall back to target locale root
   assert.equal(getAlternatePath("/404", "en"), "/");
   assert.equal(getAlternatePath("/404", "id"), "/id");
 
@@ -83,21 +82,18 @@ test("built HTML enforces strict CSP (zero inline script or style blocks)", () =
 
   for (const file of htmlFiles) {
     const html = readFileSync(file, "utf8");
-    // Every <script> tag must reference an external same-origin src and have no inline body
     const scriptTags = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
     for (const [, attrs, body] of scriptTags) {
       assert.match(attrs, /\bsrc="\//i, `Non-external script found in ${file}`);
       assert.equal(body.trim(), "", `Inline script body found in ${file}`);
     }
 
-    // No inline <style> tags (astro build.inlineStylesheets: 'never')
     assert.equal(
       /<style\b/i.test(html),
       false,
       `Inline <style> block found in ${file} (would violate style-src 'self')`,
     );
 
-    // No inline style="..." attributes
     assert.equal(
       /\sstyle="/i.test(html),
       false,
@@ -105,7 +101,6 @@ test("built HTML enforces strict CSP (zero inline script or style blocks)", () =
     );
   }
 
-  // Zero data:font URIs in built CSS (must serve all .woff2 under font-src 'self')
   const cssFiles = walkFiles(DIST_DIR).filter((f) => f.endsWith(".css"));
   assert.ok(cssFiles.length >= 1, "Expected at least 1 built CSS file");
   for (const cssFile of cssFiles) {

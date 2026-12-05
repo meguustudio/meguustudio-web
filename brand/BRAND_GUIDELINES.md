@@ -1,6 +1,6 @@
 # Meguustudio — Root Brand Guidelines
 
-> **Version**: `1.0.0` (Stage 1 Locked)  
+> **Version**: `1.0.0`  
 > **Scope**: Canonical root identity for `meguustudio.tech`, `github.com/meguustudio`, and all endorsed products.  
 > **Machine-Readable Tokens**: [`tokens.json`](./tokens.json) · **Master Assets**: [`assets/`](./assets/)
 

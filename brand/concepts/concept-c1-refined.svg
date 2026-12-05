@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo C1 — Refined Classic">
-  <!-- Left geometric wing (optical-matched 5:4 diagonal, aligned baseline y=54) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo C1 â€” Refined Classic">
   <path d="M8 54V11H17.2L29.2 26V39L16 22.5V54H8Z" fill="currentColor"/>
-  <!-- Right mirrored geometric wing -->
   <path d="M56 54V11H46.8L34.8 26V39L48 22.5V54H56Z" fill="currentColor"/>
-  <!-- Baseline-aligned 45-degree equilibrium diamond -->
   <path d="M32 42.5L38 48.5L32 54.5L26 48.5L32 42.5Z" fill="currentColor"/>
 </svg>

@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo Concept C — Astral Balance Crest">
-  <!-- Left geometric wing of M (exact 5:4 optical-matched stroke weight) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo Concept C â€” Astral Balance Crest">
   <path d="M8 52V11H17.5L29.5 26V39L16 22.125V52H8Z" fill="currentColor"/>
-  <!-- Right mirrored geometric wing of M -->
   <path d="M56 52V11H46.5L34.5 26V39L48 22.125V52H56Z" fill="currentColor"/>
-  <!-- Central equilibrium diamond / astral fulcrum -->
   <path d="M32 43L38 49L32 55L26 49L32 43Z" fill="currentColor"/>
 </svg>

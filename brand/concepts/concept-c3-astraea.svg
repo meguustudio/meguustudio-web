@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo C3 — Astraea Star Crest">
-  <!-- Left sleek architectural wing -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo C3 â€” Astraea Star Crest">
   <path d="M9 53V11H17.5L29.5 26V38.2L16.5 21.95V53H9Z" fill="currentColor"/>
-  <!-- Right mirrored sleek architectural wing -->
   <path d="M55 53V11H46.5L34.5 26V38.2L47.5 21.95V53H55Z" fill="currentColor"/>
-  <!-- Concave 4-point Astraea star fulcrum -->
   <path d="M32 40Q33.8 45.7 39.5 47.5Q33.8 49.3 32 55Q30.2 49.3 24.5 47.5Q30.2 45.7 32 40Z" fill="currentColor"/>
 </svg>

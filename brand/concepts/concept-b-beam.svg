@@ -1,11 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo Concept B — Suspended Scale M">
-  <!-- Central vertical equilibrium mast and pedestal -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo Concept B â€” Suspended Scale M">
   <path d="M32 9V16M32 37V53M23 53H41" stroke="currentColor" stroke-width="4.4" stroke-linecap="square"/>
-  <!-- Horizontal crossbeam and outer suspension legs -->
   <path d="M11 45V16H53V45" stroke="currentColor" stroke-width="4.4" stroke-linecap="butt" stroke-linejoin="miter"/>
-  <!-- Inward M-chevron cleanly anchored inside beam corners -->
   <path d="M12.2 17.2L32 37L51.8 17.2" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="miter"/>
-  <!-- Twin balanced semi-disc scale pans -->
   <path d="M5.5 45H16.5A5.5 5.5 0 0 1 5.5 45Z" fill="currentColor"/>
   <path d="M47.5 45H58.5A5.5 5.5 0 0 1 47.5 45Z" fill="currentColor"/>
 </svg>

@@ -1,8 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo Concept A — Fulcrum M">
-  <!-- Main architectural M balance beam -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Meguustudio Logo Concept A â€” Fulcrum M">
   <path d="M11 50V15L32 35L53 15V50" stroke="currentColor" stroke-width="5.2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4"/>
-  <!-- Twin horizontal scale-plate footings -->
   <path d="M6.5 50H15.5M48.5 50H57.5" stroke="currentColor" stroke-width="4.2" stroke-linecap="butt"/>
-  <!-- Central equilibrium fulcrum supporting the M vertex -->
   <path d="M32 42.5L40 53.5H24L32 42.5Z" fill="currentColor"/>
 </svg>
