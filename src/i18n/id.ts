@@ -30,31 +30,23 @@ export const id: SiteCopy = {
   },
   home: {
     wordmarkSrTitle: "Meguustudio",
-    directoryLabel: "Direktori studio",
-    directory: [
+    plateLabel: "Pelat identitas studio",
+    coordinatesLabel: "Koordinat studio",
+    coordinates: [
       {
-        label: "GitHub",
-        target: "github.com/meguustudio",
+        label: "github.com/meguustudio",
         href: "https://github.com/meguustudio",
         external: true,
       },
       {
-        label: "Kontak",
-        target: "contact@meguustudio.tech",
+        label: "contact@meguustudio.tech",
         href: "mailto:contact@meguustudio.tech",
         external: true,
       },
       {
-        label: "Privasi",
-        target: "/id/privacy",
-        href: "/id/privacy",
-        external: false,
-      },
-      {
-        label: "Keamanan",
-        target: "/id/security",
-        href: "/id/security",
-        external: false,
+        label: "security@meguustudio.tech",
+        href: "mailto:security@meguustudio.tech",
+        external: true,
       },
     ],
   },

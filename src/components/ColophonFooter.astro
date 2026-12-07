@@ -1,0 +1,36 @@
+---
+import type { SiteCopy } from "../i18n/en.ts";
+
+interface Props {
+  copy: SiteCopy;
+  animate?: boolean;
+}
+
+const { copy, animate = false } = Astro.props;
+---
+
+<footer class="mx-auto w-full max-w-[1440px] px-6 pb-7 sm:px-10 sm:pb-10 lg:px-16 xl:px-20">
+  <div
+    class:list={["hairline-rule", animate && "anim-hairline anim-delay-2"]}
+    aria-hidden="true"
+  ></div>
+  <div
+    class:list={[
+      "flex flex-col gap-1.5 pt-6 text-[13px] text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:pt-7",
+      animate && "anim-settle anim-delay-3",
+    ]}
+  >
+    <span>{copy.colophon.copyright}</span>
+    <span>
+      {copy.colophon.maintainerPrefix}{" "}
+      <a
+        href="https://github.com/isostra"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="colophon-link"
+      >
+        isostra
+      </a>
+    </span>
+  </div>
+</footer>

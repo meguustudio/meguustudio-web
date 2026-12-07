@@ -7,7 +7,7 @@ interface Props {
 const { class: className = "", stickyRail = false } = Astro.props;
 ---
 
-<section class:list={["grid grid-cols-1 gap-10 md:grid-cols-[minmax(220px,300px)_1fr] md:gap-16 lg:gap-20", className]}>
+<section class:list={["grid grid-cols-1 gap-10 md:grid-cols-[minmax(240px,340px)_1fr] md:gap-16 lg:gap-24", className]}>
   <div class:list={[stickyRail && "md:sticky md:top-12 md:self-start"]}>
     <slot name="rail" />
   </div>

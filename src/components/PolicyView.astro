@@ -1,5 +1,5 @@
 ---
-import type { PolicySection, SiteCopy } from "../i18n/en.ts";
+import type { PolicySection } from "../i18n/en.ts";
 import RichParagraph from "./RichParagraph.astro";
 import SwissBand from "./SwissBand.astro";
 
@@ -10,7 +10,6 @@ interface ReferenceLink {
 }
 
 interface Props {
-  copy: SiteCopy;
   title: string;
   updatedLabel: string;
   updatedDate: string;
@@ -22,7 +21,6 @@ interface Props {
 }
 
 const {
-  copy,
   title,
   updatedLabel,
   updatedDate,
@@ -97,21 +95,3 @@ const {
     )}
   </div>
 </SwissBand>
-
-<footer class="mt-20 pt-8">
-  <div class="hairline-rule mb-6" aria-hidden="true"></div>
-  <div class="flex flex-col gap-2 text-[13px] text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
-    <span>{copy.colophon.copyright}</span>
-    <span>
-      {copy.colophon.maintainerPrefix}{" "}
-      <a
-        href="https://github.com/isostra"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="prose-link"
-      >
-        isostra
-      </a>
-    </span>
-  </div>
-</footer>

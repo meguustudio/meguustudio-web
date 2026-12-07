@@ -7,10 +7,10 @@ interface Props {
   copy: SiteCopy;
   currentPath: string;
   activeRoute?: RouteKey;
-  showNavLinks?: boolean;
+  showBrandLabel?: boolean;
 }
 
-const { copy, currentPath, activeRoute, showNavLinks = false } = Astro.props;
+const { copy, currentPath, activeRoute, showBrandLabel = false } = Astro.props;
 const homeHref = getLocalizedPath("home", copy.locale);
 const privacyHref = getLocalizedPath("privacy", copy.locale);
 const securityHref = getLocalizedPath("security", copy.locale);
@@ -18,42 +18,38 @@ const enHref = getAlternatePath(currentPath, "en");
 const idHref = getAlternatePath(currentPath, "id");
 ---
 
-<header class="w-full py-6 sm:py-9">
-  <div class="mx-auto flex w-full max-w-[1120px] items-center justify-between gap-4 px-6 sm:px-10 lg:px-12">
+<header class="w-full pt-6 pb-4 sm:pt-9 sm:pb-5">
+  <div class="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-4 px-6 sm:px-10 lg:px-16 xl:px-20">
     <a
       href={homeHref}
       aria-label={copy.nav.homeAriaLabel}
       class="inline-flex items-center gap-3 text-[var(--brand-primary)] no-underline transition-opacity duration-150 hover:opacity-80"
     >
       <LogoMark class="h-[22px] w-[22px]" decorative={true} />
-      {showNavLinks && (
-        <span class="font-display text-[15px] font-medium tracking-[-0.015em] text-[var(--brand-primary)]">
+      {showBrandLabel && (
+        <span class="hidden font-display text-[15px] font-medium tracking-[-0.015em] text-[var(--brand-primary)] sm:inline">
           Meguustudio
         </span>
       )}
     </a>
 
-    <nav aria-label="Primary" class="flex items-center gap-5 sm:gap-7">
-      {showNavLinks && (
-        <div class="flex items-center gap-5 sm:gap-7 text-[14px]">
-          <a
-            href={privacyHref}
-            class="nav-link"
-            aria-current={activeRoute === "privacy" ? "page" : undefined}
-          >
-            {copy.nav.privacy}
-          </a>
-          <a
-            href={securityHref}
-            class="nav-link"
-            aria-current={activeRoute === "security" ? "page" : undefined}
-          >
-            {copy.nav.security}
-          </a>
-        </div>
-      )}
+    <nav aria-label="Primary" class="flex items-center gap-3.5 text-[13px] sm:gap-7 sm:text-[14px]">
+      <a
+        href={privacyHref}
+        class="nav-link"
+        aria-current={activeRoute === "privacy" ? "page" : undefined}
+      >
+        {copy.nav.privacy}
+      </a>
+      <a
+        href={securityHref}
+        class="nav-link"
+        aria-current={activeRoute === "security" ? "page" : undefined}
+      >
+        {copy.nav.security}
+      </a>
 
-      <div class="flex items-center gap-1.5 text-[14px]" aria-label={copy.nav.switchLocaleLabel}>
+      <div class="flex items-center gap-1.5" aria-label={copy.nav.switchLocaleLabel}>
         <a
           href={enHref}
           hreflang="en"
@@ -79,7 +75,7 @@ const idHref = getAlternatePath(currentPath, "id");
         data-label-light={copy.nav.themeToLight}
         data-label-dark={copy.nav.themeToDark}
         aria-label={copy.nav.themeToggleLabel}
-        class="theme-btn"
+        class="theme-btn -mr-2"
       >
         <svg
           class="icon-sun h-4 w-4"

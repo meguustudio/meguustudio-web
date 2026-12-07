@@ -1,6 +1,5 @@
-export interface DirectoryItem {
+export interface CoordinateItem {
   label: string;
-  target: string;
   href: string;
   external: boolean;
 }
@@ -43,8 +42,9 @@ export interface SiteCopy {
   };
   home: {
     wordmarkSrTitle: string;
-    directoryLabel: string;
-    directory: DirectoryItem[];
+    plateLabel: string;
+    coordinatesLabel: string;
+    coordinates: CoordinateItem[];
   };
   privacy: {
     title: string;
@@ -96,31 +96,23 @@ export const en: SiteCopy = {
   },
   home: {
     wordmarkSrTitle: "Meguustudio",
-    directoryLabel: "Studio directory",
-    directory: [
+    plateLabel: "Studio identity plate",
+    coordinatesLabel: "Studio coordinates",
+    coordinates: [
       {
-        label: "GitHub",
-        target: "github.com/meguustudio",
+        label: "github.com/meguustudio",
         href: "https://github.com/meguustudio",
         external: true,
       },
       {
-        label: "Contact",
-        target: "contact@meguustudio.tech",
+        label: "contact@meguustudio.tech",
         href: "mailto:contact@meguustudio.tech",
         external: true,
       },
       {
-        label: "Privacy",
-        target: "/privacy",
-        href: "/privacy",
-        external: false,
-      },
-      {
-        label: "Security",
-        target: "/security",
-        href: "/security",
-        external: false,
+        label: "security@meguustudio.tech",
+        href: "mailto:security@meguustudio.tech",
+        external: true,
       },
     ],
   },
