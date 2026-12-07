@@ -5,6 +5,7 @@
       "src/**/*.ts",
       "src/**/*.mjs",
       "public/**/*.js",
+      "scripts/**/*.mjs",
       "tests/**/*.mjs",
       "astro.config.mjs",
       "package.json",

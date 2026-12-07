@@ -21,6 +21,7 @@ npm run dev
 Run checks and production build:
 
 ```bash
+npm run brand:sync
 npm run check
 npm run preview
 ```

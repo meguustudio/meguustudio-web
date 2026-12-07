@@ -159,3 +159,25 @@ test("built output has zero third-party telemetry/CDN requests and zero PII leak
     }
   }
 });
+
+test("derived brand assets match canonical masters and og-card.png is 1280x640", () => {
+  const brandFavicon = readFileSync(resolve("brand/assets/favicon.svg"), "utf8");
+  const publicFavicon = readFileSync(resolve("public/favicon.svg"), "utf8");
+  assert.equal(
+    publicFavicon,
+    brandFavicon,
+    "public/favicon.svg must match brand/assets/favicon.svg",
+  );
+
+  const wordmark = readFileSync(resolve("brand/assets/logo-wordmark.svg"), "utf8");
+  const wordmarkDark = readFileSync(resolve("brand/assets/logo-wordmark-dark.svg"), "utf8");
+  const wordmarkLight = readFileSync(resolve("brand/assets/logo-wordmark-light.svg"), "utf8");
+  assert.ok(wordmark.includes('stroke="currentColor"'), "Canonical wordmark must use currentColor");
+  assert.ok(wordmarkDark.includes("#F8FAFC"), "Dark wordmark must use Obsidian dark ink");
+  assert.ok(wordmarkLight.includes("#090C10"), "Light wordmark must use Alabaster light ink");
+
+  const png = readFileSync(resolve("public/og-card.png"));
+  assert.equal(png.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "Invalid PNG signature");
+  assert.equal(png.readUInt32BE(16), 1280, "og-card.png width must be 1280");
+  assert.equal(png.readUInt32BE(20), 640, "og-card.png height must be 640");
+});
